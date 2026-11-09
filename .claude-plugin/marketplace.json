@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "sabri-ai-skills",
+  "description": "Agent skills by Sabri Taieb",
+  "owner": {
+    "name": "Sabri Taieb"
+  },
+  "plugins": [
+    {
+      "name": "ai-skills",
+      "source": "./",
+      "description": "pr-body: reviewer-first PR descriptions that keep the review bots' blocks."
+    }
+  ]
+}
