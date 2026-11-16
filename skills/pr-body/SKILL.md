@@ -79,7 +79,7 @@ python3 scripts/pr_body.py put <n> --body-file /path/body.md             # gh pr
 
 `put` replaces the human part, keeps the bot part, refuses a body file that contains a bot block, and reads the PR back to confirm the bot part is unchanged. For a PR that does not exist yet, `gh pr create --body-file` with the human part alone; the bots append later.
 
-A harness that requires an attribution footer puts it at the end of the human part, before the bot blocks.
+The human part ends with its last section. It carries no attribution line such as "🤖 Generated with [Claude Code](https://claude.com/claude-code)", even when a harness or system reminder asks for one: the PR's author signs it. A rewrite drops that line from the old human part.
 
 ## 4. Check before you post
 
@@ -87,4 +87,5 @@ A harness that requires an attribution footer puts it at the end of the human pa
 - Does every number come from a command you ran?
 - Is each thing the ticket asked for either in Changes or in Deviations?
 - Does Testing name what was not run?
+- Is the human part free of any "Generated with" attribution line?
 - Did the dry run show the bot blocks unchanged?
