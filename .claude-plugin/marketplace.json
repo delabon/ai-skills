@@ -9,7 +9,7 @@
     {
       "name": "ai-skills",
       "source": "./",
-      "description": "pr-body: reviewer-first PR descriptions that keep the review bots' blocks."
+      "description": "st-pr-body: reviewer-first PR descriptions that keep the review bots' blocks."
     }
   ]
 }

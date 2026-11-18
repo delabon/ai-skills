@@ -1,6 +1,6 @@
 {
   "name": "ai-skills",
-  "description": "Sabri's agent skills: pr-body writes a reviewer-first pull request description and republishes it without touching what review bots appended.",
+  "description": "Sabri's agent skills: st-pr-body writes a reviewer-first pull request description and republishes it without touching what review bots appended.",
   "version": "0.1.0",
   "author": {
     "name": "Sabri Taieb"

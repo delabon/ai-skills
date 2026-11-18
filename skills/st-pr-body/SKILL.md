@@ -1,5 +1,5 @@
 ---
-name: pr-body
+name: st-pr-body
 description: Write or rewrite a pull request description for reviewers (Summary, Key Facts for Reviewers, Changes, Testing, Risks / Rollout) and republish it with gh while keeping, byte for byte, whatever review bots (Cursor Bugbot, CodeRabbit, Copilot) already appended. Use whenever the user asks for a PR body, PR description or PR text, says "open/create a PR", "update the PR", "describe this PR", or hands you a PR number or link to write up, even without the word "body".
 ---
 
