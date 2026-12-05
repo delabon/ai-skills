@@ -58,7 +58,7 @@ Deviations from the ticket text:  <only when there are any>
 Writing rules, each because a reviewer reads dozens of these a week:
 
 - Plain declarative sentences. Name the real things: the route, the class, the method, the column. Zero marketing words, zero emoji, zero "this PR aims to".
-- Write for a developer who has never opened this module: say what a domain term means the first time it appears (payin config, card fee recovery, hub quantity). When values matter, show them: "103.98 at 4% for 99.99 drafts as the set amount, which dividing back would make 99.98".
+- Write for a developer who has never opened this module: use the real names of things (payin config, card fee recovery, hub quantity), and explain a term only when the user asks for it. When values matter, show them: "103.98 at 4% for 99.99 drafts as the set amount, which dividing back would make 99.98".
 - Every count is measured: tests, assertions, files, lines. A commit SHA pins where a run happened.
 - Say what did not happen as plainly as what did: "The full suite was not run."
 - A Mermaid block goes in Summary only when the user asks for one.
