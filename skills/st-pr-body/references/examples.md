@@ -91,7 +91,7 @@ Deviations from the ticket text:
 
 - The first sentence of Summary names the route or class and links the ticket.
 - Key Facts starts with the measured size line, then only facts that change how to review: merge order, companion PRs, an unchanged-behaviour guarantee with the test that pins it, "reads and writes nothing".
-- Changes bullets name `Class::method()` and give the reason, with sub-bullets for the rules inside one change.
+- Changes bullets name `app/.../File.php::method()` (repo path) and give the reason, with sub-bullets for the rules inside one change.
 - Deviations from the ticket text are listed, each with what the ticket said and why the PR differs.
 - Testing cites test classes with counts, the commit a run happened at, the linter, and what was not run.
 - Risks / Rollout says what a reviewer or QA should expect to differ, or "None beyond the merge order above."

@@ -37,7 +37,7 @@ Keep the five headings in this order. Drop a bullet when there is nothing to say
 
 ## Changes
 
-- <One bullet per change: what, where (`Class::method()`), why.>
+- <One bullet per change: what, where (`app/.../File.php::method()` (repo path)), why.>
   - <Sub-bullets for the rules inside a change.>
 
 Deviations from the ticket text:  <only when there are any>
