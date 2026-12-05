@@ -61,7 +61,7 @@ Writing rules, each because a reviewer reads dozens of these a week:
 - Write for a developer who has never opened this module: say what a domain term means the first time it appears (payin config, card fee recovery, hub quantity). When values matter, show them: "103.98 at 4% for 99.99 drafts as the set amount, which dividing back would make 99.98".
 - Every count is measured: tests, assertions, files, lines. A commit SHA pins where a run happened.
 - Say what did not happen as plainly as what did: "The full suite was not run."
-- A Mermaid block belongs in Summary only when the flow is hard to see from the Changes bullets (a sequence across two repositories, a state machine). GitHub renders it.
+- A Mermaid block goes in Summary only when the user asks for one.
 - The repository's and the user's own writing rules (CLAUDE.md, memory) win where they are stricter than this skill.
 
 Before the first body of a session, read `references/examples.md`: two accepted bodies. Match their density, not their content.
