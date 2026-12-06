@@ -48,7 +48,7 @@ Deviations from the ticket text:  <only when there are any>
 
 - `<TestClass>` (<n> tests) covers: <the cases, separated by semicolons>.
 - <Suite or file> at `<sha>`: <n> tests, no failures. <Linter> is clean.
-- Not done yet: <what remains, e.g. the rehearsal on shared_development>.
+- Not done yet: <what remains, for example the rehearsal on shared_development>.
 
 ## Risks / Rollout
 
