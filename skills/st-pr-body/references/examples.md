@@ -1,6 +1,6 @@
 # Accepted PR bodies
 
-Two bodies the team accepted as-is. Read them for density and tone: how much a Summary says, what earns a place under Key Facts, how Testing cites counts and commits, how the body admits what was not done.
+Two accepted bodies, updated to the current format. Read them for density and tone: how much a Summary says, what earns a place under Key Facts, how Testing lists the cases each test class covers.
 
 ## Example 1: new route, stacked on another PR
 
@@ -9,7 +9,9 @@ PR title: `ACC-648 Backend creates the customer portal's Rainforest payin config
 ````markdown
 ## Summary
 
-Adds `POST /v2.5/service/invoice/{id}/rainforest/payin-config`, which creates the Rainforest payin config for the customer portal's widget and stored-card payments ([ACC-648](https://linear.app/fieldpulse/issue/ACC-648)). The body of the web app's `RainforestController::getPayinConfig` moves close to verbatim into `InvoicePayinConfig::create()`, which both routes call. That body covers the ACH cap at the cash balance, card fee recovery's `merchant_billing` and metadata, Level 2/3, the payload checks and the call to Rainforest. The PR also deletes the apply dry run's `card_fee_split`, which nothing reads any more.
+Ticket: [ACC-648](https://linear.app/fieldpulse/issue/ACC-648)
+
+Adds `POST /v2.5/service/invoice/{id}/rainforest/payin-config`, which creates the Rainforest payin config for the customer portal's widget and stored-card payments. The body of the web app's `RainforestController::getPayinConfig` moves close to verbatim into `InvoicePayinConfig::create()`, which both routes call. That body covers the ACH cap at the cash balance, card fee recovery's `merchant_billing` and metadata, Level 2/3, the payload checks and the call to Rainforest. The PR also deletes the apply dry run's `card_fee_split`, which nothing reads any more.
 
 ## Key Facts for Reviewers
 
@@ -30,15 +32,15 @@ Adds `POST /v2.5/service/invoice/{id}/rainforest/payin-config`, which creates th
 
 ## Testing
 
-- `InvoiceRainforestPayinConfigApiTest` (19 cases, Rainforest faked) covers:
-  - the card config's fee rate and metadata keys, and the `ach` fee removal and cap, with recovery on and off;
-  - a bank transfer of a set amount's card price (103.98 at 4% for 99.99) drafted as the set amount, which dividing back would make 99.98;
-  - a distinct key per call;
-  - the 502, 422, 400 and 403 answers, and 404 for another customer's invoice (a parent may pay its child's).
-- `InvoiceApplyApiTest` (180 tests) passes without its `card_fee_split` checks. `AchRemainderPaymentCardFeeRecoveryTest` passes 8/8 before and after the move.
-- Sales module suite at `3c93031387`: 3,776 tests, no failures. php-cs-fixer is clean.
-- A local full-stack differential (4 Rainforest cases, Rainforest faked) sends the same payin requests apart from the new key, the customer-rate metadata, the cap above the balance, a 1-cent split rounding, and a missing billing phone, now sent as `""` as the web app's route already sends it.
-- Not done yet: the ticket's rehearsal on `shared_development` with Rainforest in test mode.
+- `InvoiceRainforestPayinConfigApiTest` (19 tests) covers:
+  - the card config's fee rate and metadata keys, with recovery on and off
+  - the `ach` fee removal and cap, with recovery on and off
+  - a bank transfer of a set amount's card price (103.98 at 4% for 99.99) drafted as the set amount, which dividing back would make 99.98
+  - a distinct key per call
+  - the 502, 422, 400 and 403 answers
+  - 404 for another customer's invoice, while a parent may pay its child's invoice
+- `InvoiceApplyApiTest` (180 tests) covers:
+  - the apply dry run, without its `card_fee_split` checks
 
 ## Risks / Rollout
 
@@ -52,7 +54,9 @@ PR title: `ACC-649 Backend calculation route for master_portal's card fee recove
 ````markdown
 ## Summary
 
-Adds `POST /v2.5/service/calculate/cfr-report`, the stateless calculation master_portal's card fee recovery reports call for [ACC-649](https://linear.app/fieldpulse/issue/ACC-649/card-fee-recovery-report-figures-in-the-master-portal-come-from-a). From the stored values the reports read, it answers each invoice's bank-transfer (ACH) and card price, and each set of payments' amount after refunds. The formulas are the portal's (`BaseInvoice::calculateTotalCfrFeePaid()`, `BasePayment::netAmountAfterRefunds()` and the Invoice Payments screen's price columns), worked in exact `BigDecimal` and rounded half-up to the cent. The card price is the rounded ACH price plus backend's existing `CardFeeRecoveryAmount::surcharge()`, unchanged, which rounds the surcharge to the cent on its own.
+Ticket: [ACC-649](https://linear.app/fieldpulse/issue/ACC-649)
+
+Adds `POST /v2.5/service/calculate/cfr-report`, the stateless calculation that master_portal's card fee recovery reports call. From the stored values the reports read, it answers each invoice's bank-transfer (ACH) and card price, and each set of payments' amount after refunds. The formulas are the portal's (`BaseInvoice::calculateTotalCfrFeePaid()`, `BasePayment::netAmountAfterRefunds()` and the Invoice Payments screen's price columns), worked in exact `BigDecimal` and rounded half-up to the cent. The card price is the rounded ACH price plus backend's existing `CardFeeRecoveryAmount::surcharge()`, unchanged, which rounds the surcharge to the cent on its own.
 
 ## Key Facts for Reviewers
 
@@ -75,10 +79,23 @@ Deviations from the ticket text:
 
 ## Testing
 
-- `CfrReportFiguresTest` (11 unit tests) covers partly refunded, non-card, zero-amount and negative-amount card payments, rounding only the final figure, a 3.3333% rate, a half cent, an ACH price of zero or less, null, empty and comma values, and a net amount with two refunds.
-- `CfrReportCalculationApiTest` (14 tests): answers under the caller's keys, empty lists, 401 without the secret, 422 for eleven malformed shapes (null, empty and blank strings among them), and no `company-id` header needed.
-- At `0be61c8e5f`: `CfrReportCalculationApiTest` (14 tests, 39 assertions), `CfrReportFiguresTest` (11) and the service-auth tests (60) pass; php-cs-fixer is clean on the changed files.
-- At `de598cc31c`: those two, plus `PortalServiceApiMiddlewareTest`, `InternalAccountServiceEndpointTest` and `CardFeeRecoveryAmountTest`, pass (67 tests, 190 assertions). The one PHPUnit deprecation is the known `phpunit.xml` warning. php-cs-fixer is clean. The full suite was not run.
+- `CfrReportFiguresTest` (11 tests) covers:
+  - a partly refunded card payment
+  - a non-card payment
+  - a card payment with a zero amount
+  - a card payment with a negative amount
+  - rounding only the final figure
+  - a 3.3333% rate
+  - a half cent
+  - an ACH price of zero or less
+  - null, empty and comma values
+  - a net amount with two refunds
+- `CfrReportCalculationApiTest` (14 tests) covers:
+  - answers under the caller's keys
+  - empty lists
+  - 401 without the secret
+  - 422 for eleven malformed shapes, null, empty and blank strings among them
+  - a request without a `company-id` header
 
 ## Risks / Rollout
 
@@ -89,9 +106,9 @@ Deviations from the ticket text:
 
 ## What the two have in common
 
-- The first sentence of Summary names the route or class and links the ticket.
+- Summary starts with the ticket link on its own line. The first sentence of the paragraph names the route or class.
 - Key Facts starts with the measured size line, then only facts that change how to review: merge order, companion PRs, an unchanged-behaviour guarantee with the test that pins it, "reads and writes nothing".
 - Changes bullets name `app/.../File.php::method()` (repo path) and give the reason, with sub-bullets for the rules inside one change.
 - Deviations from the ticket text are listed, each with what the ticket said and why the PR differs.
-- Testing cites test classes with counts, the commit a run happened at, the linter, and what was not run.
+- Testing lists each test class the PR adds or changes, with its number of tests and one case per sub-bullet.
 - Risks / Rollout says what a reviewer or QA should expect to differ, or "None beyond the merge order above."

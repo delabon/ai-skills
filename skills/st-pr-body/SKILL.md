@@ -5,7 +5,7 @@ description: Write or rewrite a pull request description for reviewers (Summary,
 
 # PR body
 
-A reviewer reads the body before the diff. The body has to let them decide what to check without opening the ticket: what the PR does in one paragraph, the facts that change how they review (size, merge order, companion PRs, what is guaranteed unchanged), each change with its reason, what was tested with real counts, and what can go wrong.
+A reviewer reads the body before the diff. The body has to let them decide what to check without opening the ticket: what the PR does in one paragraph, the facts that change how they review (size, merge order, companion PRs, what is guaranteed unchanged), each change with its reason, which cases the tests cover, and what can go wrong.
 
 Paths below are relative to this skill's directory.
 
@@ -14,10 +14,10 @@ Paths below are relative to this skill's directory.
 Work from the repository, not from memory.
 
 - **PR and range.** `gh pr view <n> --json number,title,baseRefName,headRefName,url` (no number: `gh pr view` uses the current branch; no PR yet: say so and write the body for `gh pr create`).
-- **Ticket.** The branch or title carries the id (`ENG-2541`, `ACC-648`). Link it in the first sentence of Summary. For Linear: `[ACC-648](https://linear.app/fieldpulse/issue/ACC-648)`. Read the ticket when the diff departs from it, so the Deviations list is exact.
+- **Ticket.** The branch or title carries the id (`ENG-2541`, `ACC-648`). Put it alone on the first line of Summary: `Ticket: [ACC-648](https://linear.app/fieldpulse/issue/ACC-648)`. Read the ticket when the diff departs from it, so the Deviations list is exact.
 - **Diff range.** Normally `origin/<base>...HEAD`. A stacked PR's own range runs from its first own commit to its head; Key Facts then names the parent PR and that range, because GitHub's diff shows the parent's commits too.
 - **Size line.** `python3 scripts/pr_size.py origin/<base>...HEAD` prints the `production … · tests …` line. Paste it verbatim.
-- **Tests.** Only runs you executed, or the user reported, in this session: test class, count, and the commit they ran at. A suite that was not run is named as not run.
+- **Tests.** Each test class the PR adds or changes, the number of tests in it, and the cases they cover, read from the test files in the diff range. Testing lists only these.
 - **Companion PRs.** Ports to other branches (`l12`, `shared`) and other repositories (master_portal, webapp2) that must ship with this one. `gh pr list --search "<ticket id>"` finds them.
 - **Existing body.** `python3 scripts/pr_body.py show <n>` prints the human part and the bot part separately. A rewrite keeps every fact of the old human part that is still true.
 
@@ -28,7 +28,9 @@ Keep the five headings in this order. Drop a bullet when there is nothing to say
 ```markdown
 ## Summary
 
-<One paragraph. What the PR adds or changes, the ticket link in the first sentence, the main routes, classes and methods in backticks, and the one design decision a reviewer needs before reading the diff.>
+Ticket: [<ticket id>](https://linear.app/fieldpulse/issue/<ticket id>)
+
+<One paragraph. What the PR adds or changes, the main routes, classes and methods in backticks, and the one design decision a reviewer needs before reading the diff.>
 
 ## Key Facts for Reviewers
 
@@ -46,9 +48,9 @@ Deviations from the ticket text:  <only when there are any>
 
 ## Testing
 
-- `<TestClass>` (<n> tests) covers: <the cases, separated by semicolons>.
-- <Suite or file> at `<sha>`: <n> tests, no failures. <Linter> is clean.
-- Not done yet: <what remains, for example the rehearsal on shared_development>.
+- `<TestClass>` (<n> tests) covers:
+  - <one case>
+  - <the next case>
 
 ## Risks / Rollout
 
@@ -88,6 +90,6 @@ The human part ends with its last section. It carries no attribution line such a
 - Does every number come from a command you ran?
 - Can the reviewer look up every doc, label, number and query the body names? If not, replace it with the fact in plain words.
 - Is each thing the ticket asked for either in Changes or in Deviations?
-- Does Testing name what was not run?
+- Does Testing list each test class the PR adds or changes, with one case per sub-bullet?
 - Is the human part free of any "Generated with" attribution line?
 - Did the dry run show the bot blocks unchanged?
