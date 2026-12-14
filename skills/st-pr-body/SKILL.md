@@ -57,6 +57,14 @@ Deviations from the ticket text:  <only when there are any>
 
 Write the words to the user's own writing rules, which CLAUDE.md loads. A reviewer reads dozens of these a week, so give them the values when values matter: "103.98 at 4% for 99.99 drafts as the set amount, which dividing back would make 99.98".
 
+Name only what the reviewer can look up: the PR, the repositories, the Linear ticket and public pages. For everything else, state the fact itself in plain words:
+
+- A doc outside those places (a vault note, a local review doc, a "Manual tests" doc, a session prompt) and the labels made up in it ("manual case 6", "finding 18", "Query1", "round 2"): write what was tested by hand and the result, or what is not done yet.
+- A number from a query run only on the author's machine, such as a local database count: write the behavior it showed. A production query result stays only when the body gives the query or a link the reviewer can open.
+- Local ids, local paths and local tooling details: write the record type and its role in the test.
+
+For example, write "Tested by hand locally with `CUID()` calls in `php artisan tinker`: with the switch on, a payment number taken inside a transaction leaves the company row free", not "Manual cases 1 to 5 passed".
+
 Before the first body of a session, read `references/examples.md`: two accepted bodies. Match their density, not their content.
 
 ## 3. Publish without touching the bots
@@ -78,6 +86,7 @@ The human part ends with its last section. It carries no attribution line such a
 
 - Could a reviewer find every class, route and test named here by searching the diff?
 - Does every number come from a command you ran?
+- Can the reviewer look up every doc, label, number and query the body names? If not, replace it with the fact in plain words.
 - Is each thing the ticket asked for either in Changes or in Deviations?
 - Does Testing name what was not run?
 - Is the human part free of any "Generated with" attribution line?
