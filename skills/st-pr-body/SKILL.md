@@ -5,7 +5,7 @@ description: Write or rewrite a pull request description for reviewers (Summary,
 
 # PR body
 
-A reviewer reads the body before the diff. The body has to let them decide what to check without opening the ticket: what the PR does in one paragraph, the facts that change how they review (size, merge order, companion PRs, what is guaranteed unchanged), each change with its reason, what was tested with real counts, and what can go wrong. Every statement in it is something you verified in this session. A number you did not measure stays out; it is never estimated.
+A reviewer reads the body before the diff. The body has to let them decide what to check without opening the ticket: what the PR does in one paragraph, the facts that change how they review (size, merge order, companion PRs, what is guaranteed unchanged), each change with its reason, what was tested with real counts, and what can go wrong.
 
 Paths below are relative to this skill's directory.
 
@@ -55,14 +55,7 @@ Deviations from the ticket text:  <only when there are any>
 - <Merge order, callers that do not exist yet, what QA should expect to differ, what rollback looks like. Or: "None beyond the merge order above.">
 ```
 
-Writing rules, each because a reviewer reads dozens of these a week:
-
-- Plain declarative sentences. Name the real things: the route, the class, the method, the column. Zero marketing words, zero emoji, zero "this PR aims to".
-- Write for a developer who has never opened this module: use the real names of things (payin config, card fee recovery, hub quantity), and explain a term only when the user asks for it. When values matter, show them: "103.98 at 4% for 99.99 drafts as the set amount, which dividing back would make 99.98".
-- Every count is measured: tests, assertions, files, lines. A commit SHA pins where a run happened.
-- Say what did not happen as plainly as what did: "The full suite was not run."
-- A Mermaid block goes in Summary only when the user asks for one.
-- The repository's and the user's own writing rules (CLAUDE.md, memory) win where they are stricter than this skill.
+Write the words to the user's own writing rules, which CLAUDE.md loads. A reviewer reads dozens of these a week, so give them the values when values matter: "103.98 at 4% for 99.99 drafts as the set amount, which dividing back would make 99.98".
 
 Before the first body of a session, read `references/examples.md`: two accepted bodies. Match their density, not their content.
 
