@@ -71,6 +71,8 @@ Before the first body of a session, read `references/examples.md`: two accepted 
 
 ## 3. Publish without touching the bots
 
+Before you publish, run the checks in step 4 and any check the user's writing rules ask for.
+
 Review bots append their own block to the body (Cursor Bugbot's `<!-- CURSOR_SUMMARY -->`, CodeRabbit's release-notes comment, Copilot's summary) and rewrite it on every push. The human text always goes first, and the bot text stays after it exactly as the bot left it: a removed block loses the review history and the bot posts it again.
 
 Write the human part to a file and let the script merge it:
