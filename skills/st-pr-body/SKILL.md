@@ -17,7 +17,7 @@ Work from the repository, not from memory.
 - **Ticket.** The branch or title carries the id (`ENG-2541`, `ACC-648`). Put it alone on the first line of Summary: `Ticket: [ACC-648](https://linear.app/fieldpulse/issue/ACC-648)`. Read the ticket when the diff departs from it, so the Deviations list is exact.
 - **Diff range.** Normally `origin/<base>...HEAD`. A stacked PR's own range runs from its first own commit to its head; Key Facts then names the parent PR and that range, because GitHub's diff shows the parent's commits too.
 - **Size line.** `python3 scripts/pr_size.py origin/<base>...HEAD` prints the `production … · tests …` line. Paste it verbatim.
-- **Tests.** Each test class the PR adds or changes, the number of tests in it, and the cases they cover, read from the test files in the diff range. Testing lists only these.
+- **Tests.** Each test class the PR adds or changes, the number of tests in it, and the cases they cover, read from the test files in the diff range. Testing lists only these. Never add a line about suite runs ("I did not run the full suite", "the full suite passed"): the author runs the full suite before review, so such a line is noise or wrong.
 - **Companion PRs.** Ports to other branches (`l12`, `shared`) and other repositories (master_portal, webapp2) that must ship with this one. `gh pr list --search "<ticket id>"` finds them.
 - **Existing body.** `python3 scripts/pr_body.py show <n>` prints the human part and the bot part separately. A rewrite keeps every fact of the old human part that is still true.
 
